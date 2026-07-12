@@ -1,0 +1,21 @@
+# Service (app/)
+fastapi
+uvicorn
+pydantic
+sse_starlette
+langserve
+langchain
+langchain-core
+langchain-community
+langchain-text-splitters
+langchain-chroma
+langchain-google-genai
+langchain-huggingface
+langchain-ollama
+sentence-transformers
+
+# Notebooks (notebooks/sql_rag.ipynb)
+mysql-connector-python
+
+# Tests (tests/)
+requests
