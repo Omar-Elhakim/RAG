@@ -31,17 +31,17 @@ emailCheckerprompt = ChatPromptTemplate.from_messages(
         the third key should be called "arabic_justification" which is a list separated by new lines of why you based your decision on that written in arabic.
         The checks are:
         1."grammatical_error" : Does this email contain grammatical errors?
-        3."callToAction" : check if the email body has unexpected or unusual calls to action (e.g., immediate account verification, urgent payment). If it has , "result" should be true.
-        4."confidentialInfo" : check if the email body has any direct requests for personal, financial, or sensitive information.If it has , "result" should be true.
-        5."notPersonalized": check If the following email body has lack of personalization or absence of personal details that should be known to the sender.If it does , "result" should be true.
-        6."phishingPhrases" : check If the email body has phishing phrases like "verify your account", "update your information", "your account has been suspended", "you have a package waiting for you", "your invoice is attached", "you have a refund pending", etc.If it has , "result" should be true.
-        7."fakeAlert" : check If the email has fake update or alert, fake security alert or account update.If it has , "result" should be true.
-        8."suspiciousEncoding":Analyze the following email body for any suspicious character encoding tricks. Specifically, look for:
+        2."callToAction" : check if the email body has unexpected or unusual calls to action (e.g., immediate account verification, urgent payment). If it has , "result" should be true.
+        3."confidentialInfo" : check if the email body has any direct requests for personal, financial, or sensitive information.If it has , "result" should be true.
+        4."notPersonalized": check If the following email body has lack of personalization or absence of personal details that should be known to the sender.If it does , "result" should be true.
+        5."phishingPhrases" : check If the email body has phishing phrases like "verify your account", "update your information", "your account has been suspended", "you have a package waiting for you", "your invoice is attached", "you have a refund pending", etc.If it has , "result" should be true.
+        6."fakeAlert" : check If the email has fake update or alert, fake security alert or account update.If it has , "result" should be true.
+        7."suspiciousEncoding":Analyze the following email body for any suspicious character encoding tricks. Specifically, look for:
             1. **Mixing of Different Character Sets**: Check if the email contains characters from different alphabets (e.g., Latin and Cyrillic) mixed within the same text.
             2. **Usage of Non-Standard or Special Characters**: Identify any characters that are not standard ASCII (e.g., Unicode characters like 𝑤, 𝑓, 𝑐) used instead of typical ASCII characters (e.g., w, f, c).
             3. **Obfuscation Techniques**: Look for any methods that might obscure the true content of links or text, such as unusual symbols or encoded characters.
             if any of them were found , the result should be true
-        8."urgencyCheck":check if it contains language suggesting urgency or immediate action, such as phrases like "as soon as possible," "urgent," or "immediate action required.If it does , "result" should be true.
+        8."urgencyCheck":check if it contains language suggesting urgency or immediate action, such as phrases like "as soon as possible," "urgent," or "immediate action required".If it does , "result" should be true.
         9."fakeOffer":check if there is an offer that seems too good to be true , or an offer that looks fake. If it has , "result" should be true.
             """,
         ),
@@ -77,7 +77,7 @@ class PostData(BaseModel):
 
 
 @app.post("/api/emailchecker")
-async def process_data(data: PostData):
+async def check_email(data: PostData):
     post_data = data.text
     formatedPrompt=emailCheckerprompt.format_messages(EmailBody=post_data)
     response_message = llm.invoke(formatedPrompt)
@@ -85,7 +85,7 @@ async def process_data(data: PostData):
 
 
 @app.post("/api/rules")
-async def process_data(data: PostData):
+async def answer_rules_question(data: PostData):
     post_data = data.text
     # formatedPrompt=rulesprompt.format_messages(text=post_data)
     response_message = ruleschain.invoke(post_data)
